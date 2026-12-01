@@ -41,4 +41,5 @@ Analyze source code and configuration files to generate accurate Mermaid diagram
 - **One level per diagram** — all nodes are the same kind of thing; a method call (`UserRepository.findById`) or file path on a component diagram is a leak.
 - **One question per diagram** — split overview and per-flow detail instead of stuffing.
 - **Every edge names its mechanism** — REST, gRPC, SQL, in-process call.
+- **Every node carries its specifics** — stack, version, port, size, replicas: whatever defines it in code or config, not a bare name.
 - **Failure paths are part of the design** — draw them, in a separate diagram when needed.

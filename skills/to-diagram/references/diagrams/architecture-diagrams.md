@@ -1,9 +1,5 @@
 # Architecture Diagrams Guide
 
-**Version:** 1.0
-**Last Updated:** 2025-01-13
-**Diagram Types:** C4 Model, Component, Layered, Microservices, Event-Driven
-
 This guide shows how to create effective architecture diagrams using Mermaid syntax with high-contrast styling.
 
 ## C4 Model Diagrams
@@ -240,29 +236,9 @@ graph TB
     class ProductDB,SearchEngine,ImageStorage,CacheLayer,APIGateway external
 ```
 
-**Component Naming Convention:**
-- Controllers: Handle HTTP requests/responses
-- Services: Business logic and orchestration
-- Repositories: Data access abstraction
-- Entities/Models: Domain objects
-
 ## Best Practices
 
-### 1. **Choose the Right Abstraction Level**
-
-| Too High Level |  | Just Right |  | Too Detailed |  |
-|----------------|---|------------|---|--------------|---|
-| "The system" | | "API Gateway → Services → Databases" | | "UserController.getUser() → UserService.findById()" | |
-
-### 2. **Label Communication Protocols**
-
-Always specify:
-- Protocol: HTTPS, gRPC, AMQP
-- Port: :8080, :5432
-- Format: JSON, Protobuf, XML
-- Pattern: Sync/Async, Request/Response, Pub/Sub
-
-### 3. **Show Boundaries Clearly**
+### Show Boundaries Clearly
 
 Use subgraphs to indicate:
 - System boundaries
@@ -270,15 +246,7 @@ Use subgraphs to indicate:
 - Deployment boundaries (different servers/clusters)
 - Team boundaries (who owns what)
 
-### 4. **Indicate Technology Choices**
-
-```mermaid
-graph TB
-    Service[Order Service<br/>Java 17<br/>Spring Boot 3.2<br/>Port 8080]
-    Database[(PostgreSQL 15<br/>Primary + 2 Replicas<br/>Connection Pool: 20)]
-```
-
-### 5. **Document Key Decisions**
+### Document Key Decisions
 
 Add notes for architectural decisions:
 

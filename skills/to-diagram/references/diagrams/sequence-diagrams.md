@@ -1,9 +1,5 @@
 # Sequence Diagrams Guide
 
-**Version:** 1.0
-**Last Updated:** 2025-01-13
-**Purpose:** Document interactions between actors and system components over time
-
 This guide shows how to create effective UML sequence diagrams using Mermaid syntax with clear message flows.
 
 ## Basic Elements
@@ -65,42 +61,34 @@ sequenceDiagram
     Note over Client,API: Both returned to idle
 ```
 
+### Grouping Participants
+
+Use boxes to group related services:
+
+```mermaid
+sequenceDiagram
+    box Frontend
+        participant Browser
+        participant React as React App
+    end
+
+    box Backend
+        participant API
+        participant DB as Database
+    end
+
+    Browser->>React: User action
+    React->>API: API call
+    API->>DB: Query
+```
+
 ## Best Practices
 
-### 1. **One Scenario Per Diagram**
+### Label Messages Concretely
 
- **Bad:** Mixing success and failure flows in one diagram
+`OrderService ->> PaymentService: POST /payments {amount: 100.00, currency: USD}`, not `send data`.
 
- **Good:** Separate diagrams for happy path and error scenarios
-
-```mermaid
-sequenceDiagram
-    Note over Client,Server: Main Flow - Success Path Only
-    participant Client
-    participant Server
-
-    Client->>+Server: Request
-    Server-->>-Client: Success response
-```
-
-```mermaid
-sequenceDiagram
-    Note over Client,Server: Error Flow - Failure Path Only
-    participant Client
-    participant Server
-
-    Client->>+Server: Request
-    Server->>Server: Validation failed
-    Server-->>-Client: 400 Bad Request
-```
-
-### 2. **Use Clear, Specific Labels**
-
- **Bad:** `A -> B: send data`
-
- **Good:** `OrderService ->> PaymentService: POST /payments {amount: 100.00, currency: USD}`
-
-### 3. **Include HTTP Status Codes**
+### Include HTTP Status Codes
 
 Always show status codes for HTTP responses:
 
@@ -122,7 +110,7 @@ sequenceDiagram
     API-->>-Client: HTTP 404 Not Found
 ```
 
-### 4. **Show Timing Information**
+### Show Timing Information
 
 Add notes for performance-critical operations:
 
@@ -137,7 +125,7 @@ sequenceDiagram
     Note over API: Serialization: 50ms<br/>Total response time: 300ms
 ```
 
-### 5. **Use Alt/Opt/Loop Fragments Sparingly**
+### Use Alt/Opt/Loop Fragments Sparingly
 
 Fragments add complexity. Use them only when necessary:
 
@@ -156,44 +144,4 @@ sequenceDiagram
     else Email format invalid
         API-->>Client: 400 Bad Request
     end
-```
-
-### 6. **Indicate Async vs. Sync**
-
-Use different arrow styles:
-
-- **Solid arrow `->`**: Synchronous (waits for response)
-- **Open arrow `--)`**: Asynchronous (fire and forget)
-- **Dashed arrow `-->`**: Return/response
-
-```mermaid
-sequenceDiagram
-    participant API
-    participant Queue
-    participant Worker
-
-    API->>Queue: Sync call (wait for ACK)
-    Queue-->>API: ACK
-    Queue--)Worker: Async delivery (no wait)
-```
-
-### 7. **Group Related Participants**
-
-Use boxes to group related services:
-
-```mermaid
-sequenceDiagram
-    box Frontend
-        participant Browser
-        participant React as React App
-    end
-
-    box Backend
-        participant API
-        participant DB as Database
-    end
-
-    Browser->>React: User action
-    React->>API: API call
-    API->>DB: Query
 ```
