@@ -12,12 +12,6 @@ flowchart TD
     Step1 --> Step2[Process Data]
     Step2 --> Step3[Save Results]
     Step3 --> End([End Process])
-
-    classDef startEnd fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef process fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-
-    class Start,End startEnd
-    class Step1,Step2,Step3 process
 ```
 
 ### Decision Points
@@ -36,19 +30,43 @@ flowchart TD
     Error --> End([End])
     Success --> End
     Fail --> End
-
-    classDef startEnd fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef process fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    classDef success fill:#90EE90,stroke:#2E7D2E,stroke-width:2px,color:darkgreen
-
-    class Start,End startEnd
-    class Input,Process process
-    class Valid,Save,Retry decision
-    class Error,Fail error
-    class Success success
 ```
+
+## Delta
+
+The decision-points flow above, evolved to v2 — fraud screening added, processing goes async, the retry loop moves downstream:
+
+```mermaid
+flowchart TD
+    Start([Start]) --> Input[Get User Input]
+    Input --> Valid{Input Valid?}
+    Valid -->|Yes|Fraud{"+ Fraud OK?"}
+    Valid -->|No|Error[Show Error]
+    Fraud -->|Yes|Process["Δ Process Request<br/>now async"]
+    Fraud -->|No|Error
+    Process --> Save{Save Success?}
+    Save -->|Yes|Success[Show Success Message]
+    Save -->|No|Retry{"− Retry?"}
+    Retry -->|Yes|Process
+    Retry -->|No|Fail[Show Failure]
+    Error --> End([End])
+    Success --> End
+    Fail --> End
+
+    classDef added stroke:#57AB5A,stroke-width:2px
+    classDef changed stroke:#DAAA3F,stroke-width:2px
+    classDef removed stroke:#F47067,stroke-width:2px,stroke-dasharray:5 5
+
+    class Fraud added
+    class Process changed
+    class Retry removed
+```
+
+Ledger:
+
+- ADDED Fraud OK? — screen before processing
+- CHANGED Process Request: sync → async
+- REMOVED Retry? — retries now handled by the queue consumer
 
 ## Best Practices
 

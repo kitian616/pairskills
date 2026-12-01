@@ -82,6 +82,34 @@ sequenceDiagram
     API->>DB: Query
 ```
 
+## Delta
+
+Submit flow gains a read-through cache — sequence diagrams carry no colors, so markers do all the work:
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant API as API Server
+    participant Cache as "+ Cache"
+    participant DB as Database
+
+    User->>Frontend: Click "Submit"
+    Frontend->>API: POST /data
+    API->>Cache: "+ GET data:{id}"
+    Cache-->>API: "+ miss"
+    API->>DB: INSERT record
+    DB-->>API: Success
+    API->>Cache: "+ SET data:{id}"
+    API-->>Frontend: 201 Created
+    Frontend-->>User: Show confirmation
+```
+
+Ledger:
+
+- ADDED Cache participant — read-through in front of the database
+- ADDED GET/SET messages between API and Cache
+
 ## Best Practices
 
 ### Label Messages Concretely

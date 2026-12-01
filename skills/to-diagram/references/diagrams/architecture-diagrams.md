@@ -16,8 +16,6 @@ The **C4 model** provides hierarchical views of system architecture at four leve
 - External systems your system depends on
 - Relationships and protocols
 
-**Pattern - E-commerce System Context:**
-
 ```mermaid
 graph TB
     Customer([Customer])
@@ -41,14 +39,6 @@ graph TB
     EcommSystem -->|Check stock levels<br/>Update inventory<br/>SOAP/XML|InventorySystem
 
     PaymentGateway -->|Payment webhooks|EcommSystem
-
-    classDef systemBoundary fill:#4ECDC4,stroke:#0B7285,color:#fff
-    classDef external fill:#A8DADC,stroke:#1864AB,color:#000
-    classDef user fill:#FFE66D,stroke:#F08C00,color:#000
-
-    class EcommSystem systemBoundary
-    class PaymentGateway,EmailService,Analytics,InventorySystem external
-    class Customer,Admin user
 ```
 
 **Key Characteristics:**
@@ -67,8 +57,6 @@ graph TB
 - Databases (SQL, NoSQL, cache)
 - Message queues, event streams
 - Technology stack for each container
-
-**Pattern - E-commerce Containers:**
 
 ```mermaid
 graph TB
@@ -128,20 +116,6 @@ graph TB
     PaymentAPI -->|HTTPS|ExtPayment
     BackgroundWorker -->|HTTPS|ExtEmail
     BackgroundWorker -->|SOAP|ExtInventory
-
-    classDef frontend fill:#FFE66D,stroke:#F08C00,color:#000
-    classDef gateway fill:#F38181,stroke:#C92A2A,color:#fff
-    classDef service fill:#4ECDC4,stroke:#0B7285,color:#fff
-    classDef database fill:#A8DADC,stroke:#1864AB,color:#000
-    classDef messaging fill:#95E1D3,stroke:#087F5B,color:#000
-    classDef external fill:#D4A5A5,stroke:#7D4E57,color:#fff
-
-    class WebApp,AdminApp frontend
-    class APIGateway gateway
-    class ProductAPI,OrderAPI,UserAPI,PaymentAPI,BackgroundWorker service
-    class ProductDB,OrderDB,UserDB,SessionCache database
-    class MessageQueue messaging
-    class ExtPayment,ExtEmail,ExtInventory external
 ```
 
 **Technology Stack Labels:**
@@ -160,8 +134,6 @@ Always include:
 - Component responsibilities
 - Interfaces between components
 - Dependencies (internal and external)
-
-**Pattern - Product Service Components:**
 
 ```mermaid
 graph TB
@@ -222,19 +194,42 @@ graph TB
     SearchRepo --> SearchEngine
     CacheRepo --> CacheLayer
     ProductService --> ImageStorage
-
-    classDef controller fill:#FF6B6B,stroke:#C92A2A,color:#fff
-    classDef service fill:#4ECDC4,stroke:#0B7285,color:#fff
-    classDef repo fill:#95E1D3,stroke:#087F5B,color:#000
-    classDef model fill:#FFE66D,stroke:#F08C00,color:#000
-    classDef external fill:#A8DADC,stroke:#1864AB,color:#000
-
-    class ProductController,SearchController,CategoryController controller
-    class ProductService,SearchService,CategoryService,PricingService service
-    class ProductRepo,SearchRepo,CacheRepo repo
-    class Product,Category,Price model
-    class ProductDB,SearchEngine,ImageStorage,CacheLayer,APIGateway external
 ```
+
+## Delta
+
+Inventory modernization — the legacy SOAP integration is replaced by a REST service:
+
+```mermaid
+flowchart LR
+    subgraph Before
+        Customer([Customer])
+        Shop[E-commerce Platform]
+        Legacy["− Legacy Inventory System<br/>SOAP API"]
+        Customer -->|Browse products<br/>Place orders<br/>Track shipments|Shop
+        Shop -->|Check stock levels<br/>Update inventory<br/>SOAP/XML|Legacy
+    end
+
+    subgraph After
+        Customer2([Customer])
+        Shop2[E-commerce Platform]
+        Inventory["+ Inventory Service<br/>REST"]
+        Customer2 -->|Browse products<br/>Place orders<br/>Track shipments|Shop2
+        Shop2 -->|Check stock levels<br/>Update inventory<br/>HTTPS REST|Inventory
+    end
+
+    classDef added stroke:#57AB5A,stroke-width:2px
+    classDef removed stroke:#F47067,stroke-width:2px,stroke-dasharray:5 5
+
+    class Legacy removed
+    class Inventory added
+```
+
+Ledger:
+
+- REMOVED Legacy Inventory — SOAP endpoint retired
+- ADDED Inventory Service — REST, replaces the legacy integration
+- CHANGED stock checks: SOAP/XML → HTTPS REST
 
 ## Best Practices
 
@@ -258,6 +253,4 @@ graph TB
     A -->|Async via Kafka|B
 
     Note1[Decision: Use async messaging<br/>to decouple services and improve<br/>resilience. Eventual consistency OK.]
-
-    style Note1 fill:#FFF9C4,stroke:#F9A825,color:#000
 ```

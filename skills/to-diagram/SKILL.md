@@ -36,6 +36,22 @@ Analyze source code and configuration files to generate accurate Mermaid diagram
 - Loops (`for`, `while`) → Loop nodes
 - Function calls → Activities
 
+## Delta
+
+Show change between two states of the same system (migration, refactor plan) by marking the differences, not by prose.
+
+| Status | Marker | Treatment | Theme class |
+|---|---|---|---|
+| Added | `+ ` label prefix | solid | `added` |
+| Changed | `Δ ` label prefix | solid; ledger states old → new | `changed` |
+| Removed | `− ` label prefix | dashed outline/edge | `removed` |
+| Unchanged | no marker | default role | — |
+
+- Marker is primary, color reinforces — the diagram must read in monochrome.
+- Retained elements keep name and position; a replacement is one removal plus one addition, never a change.
+- Follow with a ledger — one line per change (`CHANGED Orders API: direct dispatch → enqueue`); never narrate unchanged elements.
+- Small changes: mark a single current-state diagram. Larger: Before/After panels, ~8 elements max per panel.
+
 ## Principles
 
 - **One level per diagram** — all nodes are the same kind of thing; a method call (`UserRepository.findById`) or file path on a component diagram is a leak.
@@ -43,3 +59,7 @@ Analyze source code and configuration files to generate accurate Mermaid diagram
 - **Every edge names its mechanism** — REST, gRPC, SQL, in-process call.
 - **Every node carries its specifics** — stack, version, port, size, replicas: whatever defines it in code or config, not a bare name.
 - **Failure paths are part of the design** — draw them, in a separate diagram when needed.
+
+## Theme
+
+Diagrams use mermaid defaults so they adapt to the viewer's theme. Only delta diagrams take custom accent colors — see [theme.md](./references/diagrams/theme.md).
