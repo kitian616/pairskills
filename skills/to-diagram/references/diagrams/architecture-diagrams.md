@@ -1,8 +1,8 @@
 # Architecture Diagrams Guide
 
-This guide shows how to create effective architecture diagrams using Mermaid syntax with high-contrast styling.
+This guide shows how to create effective architecture diagrams using Mermaid syntax.
 
-## C4 Model Diagrams
+## Common
 
 The **C4 model** provides hierarchical views of system architecture at four levels of abstraction. We'll focus on the first three levels (Context, Container, Component) as these are most commonly used.
 

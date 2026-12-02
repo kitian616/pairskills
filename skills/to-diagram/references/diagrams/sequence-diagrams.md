@@ -2,7 +2,7 @@
 
 This guide shows how to create effective UML sequence diagrams using Mermaid syntax with clear message flows.
 
-## Basic Elements
+## Common
 
 ### Participants
 

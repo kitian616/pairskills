@@ -2,7 +2,7 @@
 
 Activity diagrams show workflows, business processes, and algorithmic flows.
 
-## Basic Syntax
+## Common
 
 ### Simple Linear Flow
 
@@ -12,6 +12,9 @@ flowchart TD
     Step1 --> Step2[Process Data]
     Step2 --> Step3[Save Results]
     Step3 --> End([End Process])
+
+    %% Always use Yes/No, True/False, or Success/Failure
+    %% Be consistent throughout the diagram
 ```
 
 ### Decision Points
@@ -67,17 +70,3 @@ Ledger:
 - ADDED Fraud OK? — screen before processing
 - CHANGED Process Request: sync → async
 - REMOVED Retry? — retries now handled by the queue consumer
-
-## Best Practices
-
-### Consistent Decision Logic
-
-```mermaid
-flowchart TD
-    Check{Is Valid?}
-    Check -->|Yes|Success[Continue]
-    Check -->|No|Error[Show Error]
-
-    %% Always use Yes/No, True/False, or Success/Failure
-    %% Be consistent throughout the diagram
-```

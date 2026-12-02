@@ -2,7 +2,7 @@
 
 Deployment diagrams visualize infrastructure, server architecture, network topology, and how software components are deployed across physical or cloud resources.
 
-## Basic Syntax
+## Common
 
 ```mermaid
 graph TB

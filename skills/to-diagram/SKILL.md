@@ -3,8 +3,6 @@ name: to-diagram
 description: Create diagrams (architecture, deployment, sequence, activity, C4) from text or source code. Use when asked to create a diagram, generate mermaid, document architecture, or convert code to diagram.
 ---
 
-Analyze source code and configuration files to generate accurate Mermaid diagrams across different languages, frameworks, and architectural patterns.
-
 ## Choose the Right Diagram
 
 | When you see | Type |
