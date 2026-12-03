@@ -45,7 +45,7 @@ flowchart TB
         subgraph "Data Tier"
             DB[(Database<br/> PostgreSQL)]
             Replica["+ DB Replica"]
-            Cache[("Δ Cache<br/> Redis")]
+            Cache[("Δ Cache<br/> Redis · single → cluster")]
         end
     end
 
@@ -68,8 +68,3 @@ flowchart TB
     class Cache changed
 ```
 
-Ledger:
-
-- ADDED App Server 3 — traffic growth
-- ADDED DB Replica — read scaling and failover
-- CHANGED Cache: single node → cluster mode

@@ -23,7 +23,7 @@ One contract per module under discussion — in change mode, every added or chan
 
 - Public types, attributes, method signatures (name, parameters, return type) — never method bodies, never private members.
 - No natural-language capability lists ("this module handles…") — the signature is the description.
-- A changed signature on an existing module states old → new, mirroring the diagram's ledger.
+- A changed signature on an existing module states old → new, mirroring the diagram's changed labels.
 - Modules with no contract are still on the diagram; diagram-only means "exists, not part of this discussion".
 
 ## User Story
