@@ -1,23 +1,8 @@
-# Activity Diagrams Guide
+# Activity Diagrams Example
 
 Activity diagrams show workflows, business processes, and algorithmic flows.
 
 ## Common
-
-### Simple Linear Flow
-
-```mermaid
-flowchart TD
-    Start([Start Process]) --> Step1[Validate Input]
-    Step1 --> Step2[Process Data]
-    Step2 --> Step3[Save Results]
-    Step3 --> End([End Process])
-
-    %% Always use Yes/No, True/False, or Success/Failure
-    %% Be consistent throughout the diagram
-```
-
-### Decision Points
 
 ```mermaid
 flowchart TD
@@ -33,6 +18,9 @@ flowchart TD
     Error --> End([End])
     Success --> End
     Fail --> End
+
+    %% Always use Yes/No, True/False, or Success/Failure
+    %% Be consistent throughout the diagram
 ```
 
 ## Delta

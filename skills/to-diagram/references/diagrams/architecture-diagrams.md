@@ -1,4 +1,4 @@
-# Architecture Diagrams Guide
+# Architecture Diagrams Example
 
 This guide shows how to create effective architecture diagrams using Mermaid syntax.
 

@@ -1,4 +1,4 @@
-# Deployment Diagrams Guide
+# Deployment Diagrams Example
 
 Deployment diagrams visualize infrastructure, server architecture, network topology, and how software components are deployed across physical or cloud resources.
 
@@ -32,7 +32,7 @@ graph TB
 The same deployment after a traffic-growth and HA change:
 
 ```mermaid
-flowchart TB
+graph TB
     Client[Client]
 
     subgraph "Production Environment"
