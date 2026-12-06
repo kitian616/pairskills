@@ -1,6 +1,6 @@
 ---
 name: to-diagram
-description: Create diagrams (architecture, deployment, sequence, activity, C4) from text or source code. Use when asked to create a diagram, generate mermaid, document architecture, or convert code to diagram.
+description: Create diagrams (architecture, deployment, sequence, activity, data-flow, C4) from text or source code. Use when asked to create a diagram, generate mermaid, document architecture, or convert code to diagram.
 ---
 
 ## Choose the Right Diagram
@@ -11,6 +11,7 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 | "deployment" · infrastructure · k8s · config files | deployment |
 | "API" · "Event" · interactions · method call chains | sequence |
 | "workflow" · business logic · branches/loops | activity |
+| "data flow" · data changes state/storage · lineage | data-flow |
 
 | When you see | Category |
 |---|---|
@@ -39,6 +40,13 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 - Loops (`for`, `while`) → Loop nodes
 - Function calls → Activities
 
+**Data-flow**
+- Dataclasses, schemas, CSV/JSON records → Data entities
+- Files, tables, object stores → Data stores
+- Function parameters/returns → Transformations
+- Cache or query results → Memory/derived views
+- Persisted lineage/provenance → Data entities, not annotations
+
 ## Delta
 
 | Status | Marker | Treatment | Theme class |
@@ -60,6 +68,8 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 - Node names are the code's own identifiers — English concept name, short gloss allowed (`SpecRunPage · 运行详情页`), never a file path.
 - Nodes carry their specifics — stack, version, port, replicas — not a bare name?
 - Every edge names its mechanism — "calls" / "uses" is not a mechanism; HTTP method, SQL, in-process call are.
+- Data-flow: nodes are data entities/stores/views, edges are transformations with producer functions.
+- Data-flow: every persistent node has an identity/key; memory, persistent, and derived views are distinct.
 - Failure paths drawn?
 - Anything marked new / existing / changed? → that's delta, use the convention above.
 
