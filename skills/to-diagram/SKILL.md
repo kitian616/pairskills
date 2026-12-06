@@ -52,13 +52,12 @@ description: Create diagrams (architecture, deployment, sequence, activity, data
 | Status | Marker | Treatment | Theme class |
 |---|---|---|---|
 | Added | `+ ` label prefix | solid | `added` |
-| Changed | `Δ ` label prefix | solid; ledger states old → new | `changed` |
+| Changed | `Δ ` label prefix | solid; label states old → new | `changed` |
 | Removed | `− ` label prefix | dashed outline/edge | `removed` |
 | Unchanged | no marker | default role | — |
 
 - Marker is primary, color reinforces — the diagram must read in monochrome.
 - Retained elements keep name and position; a replacement is one removal plus one addition, never a change.
-- Follow with a ledger — one line per change (`CHANGED Orders API: direct dispatch → enqueue`); never narrate unchanged elements.
 - Small changes: mark a single current-state diagram. Larger: Before/After panels, ~8 elements max per panel.
 
 ## Before you finish

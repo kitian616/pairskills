@@ -225,12 +225,6 @@ flowchart LR
     class Inventory added
 ```
 
-Ledger:
-
-- REMOVED Legacy Inventory — SOAP endpoint retired
-- ADDED Inventory Service — REST, replaces the legacy integration
-- CHANGED stock checks: SOAP/XML → HTTPS REST
-
 ## Best Practices
 
 ### Show Boundaries Clearly

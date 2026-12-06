@@ -105,11 +105,6 @@ sequenceDiagram
     Frontend-->>User: Show confirmation
 ```
 
-Ledger:
-
-- ADDED Cache participant — read-through in front of the database
-- ADDED GET/SET messages between API and Cache
-
 ## Best Practices
 
 ### Label Messages Concretely

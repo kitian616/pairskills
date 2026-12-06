@@ -45,7 +45,7 @@ flowchart TD
     Input --> Valid{Input Valid?}
     Valid -->|Yes|Fraud{"+ Fraud OK?"}
     Valid -->|No|Error[Show Error]
-    Fraud -->|Yes|Process["Δ Process Request<br/>now async"]
+    Fraud -->|Yes|Process["Δ Process Request<br/>sync → async"]
     Fraud -->|No|Error
     Process --> Save{Save Success?}
     Save -->|Yes|Success[Show Success Message]
@@ -65,8 +65,3 @@ flowchart TD
     class Retry removed
 ```
 
-Ledger:
-
-- ADDED Fraud OK? — screen before processing
-- CHANGED Process Request: sync → async
-- REMOVED Retry? — retries now handled by the queue consumer
