@@ -68,7 +68,7 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 
 - All nodes the same kind of thing? Whatever level the diagram picks, a method call, file path, or private member among them is a leak.
 - One question answered?
-- Node names are the code's own identifiers — English concept name, short gloss allowed (`SpecRunPage · 运行详情页`), never a file path.
+- Node names are the code's own identifiers — English concept name, short gloss allowed (`SpecRunPage · run detail page`), never a file path.
 - Nodes carry their specifics — stack, version, port, replicas — not a bare name?
 - Architecture edges say what the source does with the target — a verb phrase reading "A <label> B" ("Reads from and writes to", "Validates credentials using"), technology in the second slot ([SQL], [HTTPS]); no bare edges, no filler ("calls", "uses")
 - Failure paths drawn?
