@@ -30,9 +30,9 @@ Same palette, applied with the diagram type's tag mechanism — define only the 
 |---|---|
 | C4 (architecture-*) | `AddElementTag("added", $bgColor="#57AB5A", $fontColor="#FFFFFF")` + `$tags="added"` on the element |
 | deployment | `skinparam node`/`database { BackgroundColor<<added>> #57AB5A }` + `<<added>>` on the element |
-| activity | `skinparam activity { BackgroundColor<<added>> #57AB5A }` + `:action; <<added>>` or `if (cond?) then (Yes) <<added>>` |
 | sequence | `skinparam participant { BackgroundColor<<added>> #57AB5A }` + `<<added>>` on the participant |
 | activity | `skinparam activity { BackgroundColor<<added>> #57AB5A }` + `:action; <<added>>` or `if (cond?) then (Yes) <<added>>` (needs PlantUML ≥ 1.2025-ish; older renderers error on the syntax) |
+| class | `skinparam class { BackgroundColor<<added>> #57AB5A }` + `<<added>>` stereotype on the class |
 
 - C4 `AddElementTag` accepts `$borderStyle="dashed"` on the `removed` tag, mirroring the mermaid dashed stroke.
 - Sequence messages have no tag mechanism — markers only, same as mermaid sequence.

@@ -1,0 +1,41 @@
+@startuml
+' Audit trail added — every state change now persists an OrderEvent
+skinparam class {
+    BackgroundColor<<added>> #57AB5A
+}
+hide circle
+class CreateOrderRequest <<dto>> {
+    +customer_id
+    +items
+}
+class Order <<entity>> {
+    +order_id
+    +status
+}
+class OrderItem <<entity>> {
+    +sku
+    +qty
+    +price
+}
+class orders <<table>> {
+    +order_id PK
+    +status
+}
+class order_items <<table>> {
+    +item_id PK
+    +order_id FK
+    +sku
+    +qty
+}
+class order_events <<table>> <<added>> {
+    +event_id PK
+    +order_id FK
+    +type
+    +at
+}
+CreateOrderRequest ..> Order : <<bind>>
+Order *-- OrderItem
+Order ..> orders : <<persist>>
+OrderItem ..> order_items : <<persist>>
+Order ..> order_events : <<persist>>
+@enduml

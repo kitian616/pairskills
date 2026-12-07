@@ -14,9 +14,20 @@ The fix is to make the architecture itself the collaboration surface:
 
 When the artifacts are standard and checkable, reviewing a plan takes minutes. The human owns the design decisions; the agent owns the implementation.
 
+## The artifacts
+
+A system — or a change to it — is explained as four artifacts, in order:
+
+1. **Module diagram** (with delta when it's a change) — what the system is made of, and where the change lands.
+2. **Module contracts** — one per module, in the target language's own syntax: public signatures, boundary DTOs, in-memory entities, and the tables each module owns. A contract fixes what a module promises, not how it delivers.
+3. **Data model diagram** — strings the contracts together: one node per data type, «bind» edges from DTOs to entities, «persist» edges from entities to tables.
+4. **Data story** — one concrete execution showing how contract values change, stage by stage.
+
+Review happens on these artifacts; implementation below them is freedom, not review material.
+
 ## Skills
 
-- **[explain-arch](./skills/explain-arch/SKILL.md)** — the entry point. Explains code structure (as-is, or a planned change) as reviewable artifacts: a module diagram, interface contracts, and a staged user story when data evolves across stages.
+- **[explain-arch](./skills/explain-arch/SKILL.md)** — the entry point. Produces the four artifacts above; delegates all drawing rules to to-diagram.
 - **[to-diagram](./skills/to-diagram/SKILL.md)** — the diagram layer. Chooses the right diagram type, maps code to diagram elements, marks change with a delta convention, and audits the result before finishing. explain-arch delegates all drawing rules to it.
 
 ## How these skills are written

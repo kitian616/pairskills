@@ -1,6 +1,6 @@
 ---
 name: to-diagram
-description: Create diagrams (architecture, deployment, sequence, activity, data-flow, C4) from text or source code. Use when asked to create a diagram, generate mermaid, document architecture, or convert code to diagram.
+description: Create diagrams (architecture, deployment, sequence, activity, C4) from text or source code. Use when asked to create a diagram, generate mermaid, document architecture, or convert code to diagram.
 ---
 
 ## Choose the Right Diagram
@@ -13,7 +13,7 @@ description: Create diagrams (architecture, deployment, sequence, activity, data
 | "deployment" · infrastructure · k8s · config files | deployment |
 | "API" · "Event" · interactions · method call chains | sequence |
 | "workflow" · business logic · branches/loops | activity |
-| "data flow" · data changes state/storage · lineage | data-flow |
+| "class" · data model · entities & tables · schema | class |
 
 | When you see | Category |
 |---|---|
@@ -44,12 +44,12 @@ description: Create diagrams (architecture, deployment, sequence, activity, data
 - Loops (`for`, `while`) → Loop nodes
 - Function calls → Activities
 
-**Data-flow**
-- Dataclasses, schemas, CSV/JSON records → Data entities
-- Files, tables, object stores → Data stores
-- Function parameters/returns → Transformations
-- Cache or query results → Memory/derived views
-- Persisted lineage/provenance → Data entities, not annotations
+**Class**
+- DTO / request-response types → «dto» classes
+- Domain classes (models, dataclasses) → «entity» classes
+- CREATE TABLE / migrations / ORM models → «table» classes
+- DTO→entity conversion, entity→table persistence → «bind» / «persist» dependencies
+
 
 ## Delta
 
@@ -71,8 +71,6 @@ description: Create diagrams (architecture, deployment, sequence, activity, data
 - Node names are the code's own identifiers — English concept name, short gloss allowed (`SpecRunPage · 运行详情页`), never a file path.
 - Nodes carry their specifics — stack, version, port, replicas — not a bare name?
 - Architecture edges say what the source does with the target — a verb phrase reading "A <label> B" ("Reads from and writes to", "Validates credentials using"), technology in the second slot ([SQL], [HTTPS]); no bare edges, no filler ("calls", "uses")
-- Data-flow: nodes are data entities/stores/views, edges are transformations with producer functions.
-- Data-flow: every persistent node has an identity/key; memory, persistent, and derived views are distinct.
 - Failure paths drawn?
 - Anything marked new / existing / changed? → that's delta, use the convention above.
 
@@ -92,3 +90,4 @@ Each type: a common base plus a delta evolved from it. Mermaid is primary; Plant
 | deployment | [common](./references/diagrams/deployment-common.mmd) · [delta](./references/diagrams/deployment-delta.mmd) | [common](./references/diagrams/deployment-common.puml) · [delta](./references/diagrams/deployment-delta.puml) |
 | sequence | [common](./references/diagrams/sequence-common.mmd) · [delta](./references/diagrams/sequence-delta.mmd) | [common](./references/diagrams/sequence-common.puml) · [delta](./references/diagrams/sequence-delta.puml) |
 | activity | [common](./references/diagrams/activity-common.mmd) · [delta](./references/diagrams/activity-delta.mmd) | [common](./references/diagrams/activity-common.puml) · [delta](./references/diagrams/activity-delta.puml) |
+| class | [common](./references/diagrams/class-common.mmd) · [delta](./references/diagrams/class-delta.mmd) | [common](./references/diagrams/class-common.puml) · [delta](./references/diagrams/class-delta.puml) |

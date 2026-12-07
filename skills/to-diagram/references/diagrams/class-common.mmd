@@ -1,0 +1,33 @@
+classDiagram
+    class CreateOrderRequest {
+        «dto»
+        +customer_id
+        +items
+    }
+    class Order {
+        «entity»
+        +order_id
+        +status
+    }
+    class OrderItem {
+        «entity»
+        +sku
+        +qty
+        +price
+    }
+    class orders {
+        «table»
+        +order_id PK
+        +status
+    }
+    class order_items {
+        «table»
+        +item_id PK
+        +order_id FK
+        +sku
+        +qty
+    }
+    CreateOrderRequest ..> Order : «bind»
+    Order *-- OrderItem
+    Order ..> orders : «persist»
+    OrderItem ..> order_items : «persist»
