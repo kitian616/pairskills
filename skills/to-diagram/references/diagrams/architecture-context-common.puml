@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Context>
+Person(Customer, "Customer")
+Person(Admin, "Admin User")
+
+System(EcommSystem, "E-commerce Platform")
+
+System_Ext(PaymentGateway, "Stripe Payment Gateway")
+System_Ext(EmailService, "SendGrid Email Service")
+System_Ext(Analytics, "Google Analytics")
+System_Ext(InventorySystem, "Legacy Inventory System", "SOAP API")
+
+Rel(Customer, EcommSystem, "Browses products, places orders, tracks shipments")
+Rel(Admin, EcommSystem, "Manages products, views reports")
+
+Rel(EcommSystem, PaymentGateway, "Processes payments", "HTTPS REST")
+Rel(EcommSystem, EmailService, "Sends order confirmations", "SMTP")
+Rel(EcommSystem, Analytics, "Tracks user behavior", "JavaScript SDK")
+Rel(EcommSystem, InventorySystem, "Checks stock levels, updates inventory", "SOAP/XML")
+
+Rel(PaymentGateway, EcommSystem, "Sends payment webhooks")
+@enduml

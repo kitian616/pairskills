@@ -1,0 +1,29 @@
+@startuml
+' Evolved to v2 — fraud screening added, processing goes async, the retry step removed
+skinparam activity {
+    BackgroundColor<<added>> #57AB5A
+    BackgroundColor<<changed>> #DAAA3F
+    BackgroundColor<<removed>> #F47067
+}
+start
+:Get User Input;
+if (Input Valid?) then (Yes)
+    if (+ Fraud OK?) then (Yes) <<added>>
+        :Δ Process Request\nsync → async; <<changed>>
+        while (Save Success?) is (No)
+            if (− Retry?) then (Yes) <<removed>>
+            else (No)
+                :Show Failure;
+                stop
+            endif
+            :Δ Process Request\nsync → async; <<changed>>
+        endwhile (Yes)
+        :Show Success Message;
+    else (No)
+        :Show Error;
+    endif
+else (No)
+    :Show Error;
+endif
+stop
+@enduml

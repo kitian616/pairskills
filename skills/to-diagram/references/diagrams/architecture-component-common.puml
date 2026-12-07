@@ -1,0 +1,58 @@
+@startuml
+!include <C4/C4_Component>
+Container(APIGateway, "API Gateway")
+ContainerDb(ProductDB, "Product DB")
+Container(SearchEngine, "Elasticsearch")
+ContainerDb(CacheLayer, "Redis Cache")
+System_Ext(ImageStorage, "S3 Image Storage")
+
+Container_Boundary(ProductServiceContainer, "Product Service Container - Node.js/Express") {
+    Boundary(APILayer, "API Layer") {
+        Component(ProductController, "Product Controller", "Express routes", "Validation middleware")
+        Component(SearchController, "Search Controller", "", "Full-text search endpoints")
+        Component(CategoryController, "Category Controller", "", "Category management")
+    }
+
+    Boundary(BusinessLogic, "Business Logic") {
+        Component(ProductService, "Product Service", "", "CRUD operations\nBusiness rules")
+        Component(SearchService, "Search Service", "", "Indexing, querying")
+        Component(CategoryService, "Category Service", "", "Hierarchy management")
+        Component(PricingService, "Pricing Service", "", "Price calculation\nDiscount rules")
+    }
+
+    Boundary(DataAccess, "Data Access") {
+        Component(ProductRepo, "Product Repository", "ORM: Sequelize", "SQL queries")
+        Component(SearchRepo, "Search Repository", "Elasticsearch client")
+        Component(CacheRepo, "Cache Repository", "Redis client", "TTL: 5 min")
+    }
+
+    Boundary(DomainModel, "Domain Model") {
+        Component(Product, "Product Entity")
+        Component(Category, "Category Entity")
+        Component(Price, "Price Entity")
+    }
+}
+
+Rel(APIGateway, ProductController, "Sends product requests to", "HTTP")
+Rel(APIGateway, SearchController, "Sends search requests to", "HTTP")
+Rel(APIGateway, CategoryController, "Sends category requests to", "HTTP")
+
+Rel(ProductController, ProductService, "Handles product requests using")
+Rel(SearchController, SearchService, "Handles search requests using")
+Rel(CategoryController, CategoryService, "Handles category requests using")
+
+Rel(ProductService, PricingService, "Calculates prices using")
+Rel(ProductService, ProductRepo, "Persists products using")
+Rel(ProductService, CacheRepo, "Caches products using")
+Rel(SearchService, SearchRepo, "Indexes and queries using")
+Rel(CategoryService, ProductRepo, "Reads categories using")
+
+Rel(ProductRepo, Product, "Maps rows to")
+Rel(ProductRepo, Category, "Maps rows to")
+Rel(PricingService, Price, "Calculates")
+
+Rel(ProductRepo, ProductDB, "Reads from and writes to", "SQL")
+Rel(SearchRepo, SearchEngine, "Indexes and queries")
+Rel(CacheRepo, CacheLayer, "Reads from and writes to", "Redis protocol")
+Rel(ProductService, ImageStorage, "Stores product images using", "AWS S3 API/HTTP")
+@enduml

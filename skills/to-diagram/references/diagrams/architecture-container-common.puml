@@ -1,0 +1,59 @@
+@startuml
+!include <C4/C4_Container>
+Person(Customer, "Customer", "Web/Mobile")
+Person(Admin, "Admin", "Web Browser")
+
+System_Boundary(EcommPlatform, "E-commerce Platform") {
+    Container(WebApp, "Web Application", "React SPA", "Port 3000")
+    Container(AdminApp, "Admin Portal", "React + Material UI", "Port 3001")
+    Container(APIGateway, "API Gateway", "Kong/nginx", "Port 8080")
+
+    Boundary(BackendServices, "Backend Services") {
+        Container(ProductAPI, "Product Service", "Node.js/Express", "Port 8081")
+        Container(OrderAPI, "Order Service", "Java/Spring Boot", "Port 8082")
+        Container(UserAPI, "User Service", "Python/FastAPI", "Port 8083")
+        Container(PaymentAPI, "Payment Service", "Go", "Port 8084")
+    }
+
+    Boundary(DataLayer, "Data Layer") {
+        ContainerDb(ProductDB, "Product DB", "PostgreSQL")
+        ContainerDb(OrderDB, "Order DB", "PostgreSQL")
+        ContainerDb(UserDB, "User DB", "MySQL")
+        ContainerDb(SessionCache, "Session Cache", "Redis")
+    }
+
+    Container(MessageQueue, "Message Queue", "RabbitMQ")
+    Container(BackgroundWorker, "Background Worker", "Python/Celery")
+}
+
+System_Ext(ExtPayment, "Stripe API")
+System_Ext(ExtEmail, "SendGrid")
+System_Ext(ExtInventory, "Legacy Inventory")
+
+Rel(Customer, WebApp, "Browses and orders using", "HTTPS/443")
+Rel(Admin, AdminApp, "Manages products using", "HTTPS/443")
+
+Rel(WebApp, APIGateway, "Makes API requests to", "HTTPS/8080")
+Rel(AdminApp, APIGateway, "Makes API requests to", "HTTPS/8080")
+
+Rel(APIGateway, ProductAPI, "Routes requests to")
+Rel(APIGateway, OrderAPI, "Routes requests to")
+Rel(APIGateway, UserAPI, "Routes requests to")
+Rel(APIGateway, PaymentAPI, "Routes requests to")
+
+Rel(ProductAPI, ProductDB, "Reads from and writes to", "SQL")
+Rel(OrderAPI, OrderDB, "Reads from and writes to", "SQL")
+Rel(UserAPI, UserDB, "Reads from and writes to", "SQL")
+Rel(UserAPI, SessionCache, "Reads from and writes to", "Redis protocol")
+
+Rel(OrderAPI, MessageQueue, "Publishes events to", "AMQP")
+Rel(PaymentAPI, MessageQueue, "Publishes events to")
+Rel(MessageQueue, BackgroundWorker, "Delivers events to")
+
+Rel(PaymentAPI, ExtPayment, "Processes payments using", "HTTPS")
+Rel(BackgroundWorker, ExtEmail, "Sends e-mails using", "HTTPS")
+Rel(BackgroundWorker, ExtInventory, "Checks stock levels using", "SOAP")
+
+' Use boundaries for system, trust (DMZ), deployment, team groupings
+' Record key decisions as notes near the affected edge
+@enduml

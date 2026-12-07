@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Context>
+' Inventory modernization — legacy SOAP integration replaced by a REST service
+AddElementTag("added", $bgColor="#57AB5A", $fontColor="#FFFFFF")
+AddElementTag("removed", $bgColor="#F47067", $fontColor="#FFFFFF", $borderStyle="dashed")
+
+Person(Customer, "Customer")
+Person(Admin, "Admin User")
+
+System(EcommSystem, "E-commerce Platform")
+
+System_Ext(PaymentGateway, "Stripe Payment Gateway")
+System_Ext(EmailService, "SendGrid Email Service")
+System_Ext(Analytics, "Google Analytics")
+System_Ext(InventorySystem, "− Legacy Inventory System", "SOAP API", $tags="removed")
+System_Ext(InventoryService, "+ Inventory Service", "REST", $tags="added")
+
+Rel(Customer, EcommSystem, "Browses products, places orders, tracks shipments")
+Rel(Admin, EcommSystem, "Manages products, views reports")
+
+Rel(EcommSystem, PaymentGateway, "Processes payments", "HTTPS REST")
+Rel(EcommSystem, EmailService, "Sends order confirmations", "SMTP")
+Rel(EcommSystem, Analytics, "Tracks user behavior", "JavaScript SDK")
+Rel(EcommSystem, InventorySystem, "Checks stock levels, updates inventory", "SOAP/XML")
+Rel(EcommSystem, InventoryService, "Checks stock levels, updates inventory", "HTTPS REST")
+
+Rel(PaymentGateway, EcommSystem, "Sends payment webhooks")
+@enduml

@@ -1,0 +1,85 @@
+%% C4Component
+%% Discount logic extracted from Pricing Service into its own component
+graph TB
+    %% Container
+    APIGateway[API Gateway]
+    ProductDB[(Product DB)]
+    SearchEngine[Elasticsearch]
+    CacheLayer[(Redis Cache)]
+
+    %% System_Ext
+    ImageStorage[S3 Image Storage]
+
+    %% Container_Boundary
+    subgraph "Product Service Container - Node.js/Express"
+        direction TB
+
+        %% Boundary
+        subgraph "API Layer"
+            %% Component
+            ProductController[Product Controller<br/>Express routes<br/>Validation middleware]
+            SearchController[Search Controller<br/>Full-text search endpoints]
+            CategoryController[Category Controller<br/>Category management]
+        end
+
+        %% Boundary
+        subgraph "Business Logic"
+            %% Component
+            ProductService[Product Service<br/>CRUD operations<br/>Business rules]
+            SearchService[Search Service<br/>Indexing, querying]
+            CategoryService[Category Service<br/>Hierarchy management]
+            PricingService["Δ Pricing Service<br/>Price calculation<br/>discount rules → Discount Service"]
+            DiscountService["+ Discount Service<br/>Coupons & promotions"]
+        end
+
+        %% Boundary
+        subgraph "Data Access"
+            %% Component
+            ProductRepo[Product Repository<br/>ORM: Sequelize<br/>SQL queries]
+            SearchRepo[Search Repository<br/>Elasticsearch client]
+            CacheRepo[Cache Repository<br/>Redis client<br/>TTL: 5 min]
+        end
+
+        %% Boundary
+        subgraph "Domain Model"
+            %% Component
+            Product[Product Entity]
+            Category[Category Entity]
+            Price[Price Entity]
+        end
+    end
+
+    %% Rel
+    APIGateway -->|Sends product requests to<br/>HTTP|ProductController
+    APIGateway -->|Sends search requests to<br/>HTTP|SearchController
+    APIGateway -->|Sends category requests to<br/>HTTP|CategoryController
+
+    %% Rel
+    ProductController -->|Handles product requests using|ProductService
+    SearchController -->|Handles search requests using|SearchService
+    CategoryController -->|Handles category requests using|CategoryService
+
+    %% Rel
+    ProductService -->|Calculates prices using|PricingService
+    PricingService -->|Applies discounts using|DiscountService
+    ProductService -->|Persists products using|ProductRepo
+    ProductService -->|Caches products using|CacheRepo
+    SearchService -->|Indexes and queries using|SearchRepo
+    CategoryService -->|Reads categories using|ProductRepo
+
+    %% Rel
+    ProductRepo -->|Maps rows to|Product
+    ProductRepo -->|Maps rows to|Category
+    PricingService -->|Calculates|Price
+
+    %% Rel
+    ProductRepo -->|Reads from and writes to<br/>SQL|ProductDB
+    SearchRepo -->|Indexes and queries|SearchEngine
+    CacheRepo -->|Reads from and writes to<br/>Redis protocol|CacheLayer
+    ProductService -->|Stores product images using<br/>AWS S3 API/HTTP|ImageStorage
+
+    classDef added stroke:#57AB5A,stroke-width:2px
+    classDef changed stroke:#DAAA3F,stroke-width:2px
+
+    class DiscountService added
+    class PricingService changed

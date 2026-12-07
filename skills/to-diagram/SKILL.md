@@ -7,7 +7,9 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 
 | When you see | Type |
 |---|---|
-| "architecture" · components · directory structure | architecture |
+| system in its environment · users · external integrations | architecture-context |
+| "architecture" · services · runtime units · tech stack | architecture-container |
+| inside one service · its modules & layers · directory structure | architecture-component |
 | "deployment" · infrastructure · k8s · config files | deployment |
 | "API" · "Event" · interactions · method call chains | sequence |
 | "workflow" · business logic · branches/loops | activity |
@@ -20,9 +22,11 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 ## Map Code to Diagram Elements
 
 **Architecture**
-- Packages, modules, classes → Components
-- Import/dependency statements → Relationships
-- Annotations/decorators → Component roles
+- Users & external systems → context nodes
+- Services, apps, databases, queues → container nodes
+- Modules/classes inside one service → component nodes
+- Import/dependency statements → edges
+- C4 macro names as `%%` comments above each node/edge run: `%% Person` / `%% Container` / `%% System_Ext` / `%% Component` / `%% Rel`; line 1 is `%% C4Context` / `%% C4Container` / `%% C4Component`; subgraphs get `%% System_Boundary` / `%% Container_Boundary` / `%% Boundary` above them (mermaid has no trailing comments — `%%` must be on its own line)
 
 **Deployment**
 - `application.yml`, `docker-compose.yml` → Services
@@ -58,7 +62,7 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 - One question answered?
 - Node names are the code's own identifiers — English concept name, short gloss allowed (`SpecRunPage · 运行详情页`), never a file path.
 - Nodes carry their specifics — stack, version, port, replicas — not a bare name?
-- Every edge names its mechanism — "calls" / "uses" is not a mechanism; HTTP method, SQL, in-process call are.
+- Architecture edges say what the source does with the target — a verb phrase reading "A <label> B" ("Reads from and writes to", "Validates credentials using"), technology in the second slot ([SQL], [HTTPS]); no bare edges, no filler ("calls", "uses")
 - Failure paths drawn?
 - Anything marked new / existing / changed? → that's delta, use the convention above.
 
@@ -68,7 +72,13 @@ Diagrams use mermaid defaults so they adapt to the viewer's theme. Only delta di
 
 ## Examples
 
-- [architecture(with delta)](./references/diagrams/architecture-diagrams.md)
-- [deployment(with delta)](./references/diagrams/deployment-diagrams.md)
-- [sequence(with delta)](./references/diagrams/sequence-diagrams.md)
-- [activity(with delta)](./references/diagrams/activity-diagrams.md)
+Each type: a common base plus a delta evolved from it. Mermaid is primary; PlantUML mirrors it (C4 macros for the architecture types).
+
+| Type | Mermaid | PlantUML |
+|---|---|---|
+| architecture-context | [common](./references/diagrams/architecture-context-common.mmd) · [delta](./references/diagrams/architecture-context-delta.mmd) | [common](./references/diagrams/architecture-context-common.puml) · [delta](./references/diagrams/architecture-context-delta.puml) |
+| architecture-container | [common](./references/diagrams/architecture-container-common.mmd) · [delta](./references/diagrams/architecture-container-delta.mmd) | [common](./references/diagrams/architecture-container-common.puml) · [delta](./references/diagrams/architecture-container-delta.puml) |
+| architecture-component | [common](./references/diagrams/architecture-component-common.mmd) · [delta](./references/diagrams/architecture-component-delta.mmd) | [common](./references/diagrams/architecture-component-common.puml) · [delta](./references/diagrams/architecture-component-delta.puml) |
+| deployment | [common](./references/diagrams/deployment-common.mmd) · [delta](./references/diagrams/deployment-delta.mmd) | [common](./references/diagrams/deployment-common.puml) · [delta](./references/diagrams/deployment-delta.puml) |
+| sequence | [common](./references/diagrams/sequence-common.mmd) · [delta](./references/diagrams/sequence-delta.mmd) | [common](./references/diagrams/sequence-common.puml) · [delta](./references/diagrams/sequence-delta.puml) |
+| activity | [common](./references/diagrams/activity-common.mmd) · [delta](./references/diagrams/activity-delta.mmd) | [common](./references/diagrams/activity-common.puml) · [delta](./references/diagrams/activity-delta.puml) |

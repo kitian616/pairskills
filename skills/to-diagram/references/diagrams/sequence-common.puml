@@ -1,0 +1,19 @@
+@startuml
+participant Client
+participant API
+database DB
+
+Client -> API ++ : POST /users {email}
+
+alt Email format valid
+    API -> DB ++ : INSERT user
+    DB --> API : Success
+    deactivate DB
+    API --> Client : 201 Created
+    deactivate API
+else Email format invalid
+    API --> Client : 400 Bad Request
+end
+
+' Use alt/opt/loop fragments sparingly
+@enduml

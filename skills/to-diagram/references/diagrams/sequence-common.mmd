@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Client
+    participant API
+    participant DB
+
+    Client->>+API: POST /users {email}
+
+    alt Email format valid
+        API->>+DB: INSERT user
+        DB-->>-API: Success
+        API-->>-Client: 201 Created
+    else Email format invalid
+        API-->>Client: 400 Bad Request
+    end
+
+    %% Use Alt/Opt/Loop Fragments Sparingly

@@ -1,0 +1,27 @@
+%% C4Context
+graph TB
+    %% Person
+    Customer([Customer])
+    Admin([Admin User])
+
+    %% System
+    EcommSystem[E-commerce Platform]
+
+    %% System_Ext
+    PaymentGateway[Stripe Payment Gateway]
+    EmailService[SendGrid Email Service]
+    Analytics[Google Analytics]
+    InventorySystem[Legacy Inventory System<br/>SOAP API]
+
+    %% Rel
+    Customer -->|Browses products, places orders, tracks shipments|EcommSystem
+    Admin -->|Manages products, views reports|EcommSystem
+
+    %% Rel
+    EcommSystem -->|Processes payments<br/>HTTPS REST|PaymentGateway
+    EcommSystem -->|Sends order confirmations<br/>SMTP|EmailService
+    EcommSystem -->|Tracks user behavior<br/>JavaScript SDK|Analytics
+    EcommSystem -->|Checks stock levels, updates inventory<br/>SOAP/XML|InventorySystem
+
+    %% Rel
+    PaymentGateway -->|Sends payment webhooks|EcommSystem

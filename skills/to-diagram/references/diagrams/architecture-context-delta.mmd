@@ -1,0 +1,36 @@
+%% C4Context
+%% Inventory modernization — legacy SOAP integration replaced by a REST service
+graph TB
+    %% Person
+    Customer([Customer])
+    Admin([Admin User])
+
+    %% System
+    EcommSystem[E-commerce Platform]
+
+    %% System_Ext
+    PaymentGateway[Stripe Payment Gateway]
+    EmailService[SendGrid Email Service]
+    Analytics[Google Analytics]
+    InventorySystem["− Legacy Inventory System<br/>SOAP API"]
+    InventoryService["+ Inventory Service<br/>REST"]
+
+    %% Rel
+    Customer -->|Browses products, places orders, tracks shipments|EcommSystem
+    Admin -->|Manages products, views reports|EcommSystem
+
+    %% Rel
+    EcommSystem -->|Processes payments<br/>HTTPS REST|PaymentGateway
+    EcommSystem -->|Sends order confirmations<br/>SMTP|EmailService
+    EcommSystem -->|Tracks user behavior<br/>JavaScript SDK|Analytics
+    EcommSystem -->|Checks stock levels, updates inventory<br/>SOAP/XML|InventorySystem
+    EcommSystem -->|Checks stock levels, updates inventory<br/>HTTPS REST|InventoryService
+
+    %% Rel
+    PaymentGateway -->|Sends payment webhooks|EcommSystem
+
+    classDef added stroke:#57AB5A,stroke-width:2px
+    classDef removed stroke:#F47067,stroke-width:2px,stroke-dasharray:5 5
+
+    class InventorySystem removed
+    class InventoryService added

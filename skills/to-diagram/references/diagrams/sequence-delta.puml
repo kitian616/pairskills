@@ -1,0 +1,25 @@
+@startuml
+' User-creation flow with an email-uniqueness cache added
+skinparam participant {
+    BackgroundColor<<added>> #57AB5A
+}
+participant Client
+participant API
+database "+ Cache" as Cache <<added>>
+database DB
+
+Client -> API ++ : POST /users {email}
+
+alt Email format valid
+    API -> Cache : + GET email:{email}
+    Cache --> API : + miss
+    API -> DB ++ : INSERT user
+    DB --> API : Success
+    deactivate DB
+    API -> Cache : + SET email:{email}
+    API --> Client : 201 Created
+    deactivate API
+else Email format invalid
+    API --> Client : 400 Bad Request
+end
+@enduml

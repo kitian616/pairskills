@@ -1,0 +1,81 @@
+%% C4Container
+%% Search extracted into a dedicated service — a new container with its own index
+graph TB
+    %% Person
+    Customer([Customer<br/>Web/Mobile])
+    Admin([Admin<br/>Web Browser])
+
+    %% System_Boundary
+    subgraph "E-commerce Platform"
+        direction TB
+
+        %% Container
+        WebApp[Web Application<br/>React SPA<br/>Port 3000]
+        AdminApp[Admin Portal<br/>React + Material UI<br/>Port 3001]
+        APIGateway[API Gateway<br/>Kong/nginx<br/>Port 8080]
+
+        %% Boundary
+        subgraph "Backend Services"
+            %% Container
+            ProductAPI[Product Service<br/>Node.js/Express<br/>Port 8081]
+            OrderAPI[Order Service<br/>Java/Spring Boot<br/>Port 8082]
+            UserAPI[User Service<br/>Python/FastAPI<br/>Port 8083]
+            PaymentAPI[Payment Service<br/>Go<br/>Port 8084]
+            SearchAPI["+ Search Service<br/>Node.js/Express<br/>Port 8085"]
+        end
+
+        %% Boundary
+        subgraph "Data Layer"
+            %% Container
+            ProductDB[(Product DB<br/>PostgreSQL)]
+            OrderDB[(Order DB<br/>PostgreSQL)]
+            UserDB[(User DB<br/>MySQL)]
+            SessionCache[(Session Cache<br/>Redis)]
+            SearchIndex[("+ Search Index<br/>Elasticsearch")]
+        end
+
+        %% Container
+        MessageQueue[Message Queue<br/>RabbitMQ]
+        BackgroundWorker[Background Worker<br/>Python/Celery]
+    end
+
+    %% System_Ext
+    ExtPayment[Stripe API]
+    ExtEmail[SendGrid]
+    ExtInventory[Legacy Inventory]
+
+    %% Rel
+    Customer -->|Browses and orders using<br/>HTTPS/443|WebApp
+    Admin -->|Manages products using<br/>HTTPS/443|AdminApp
+
+    %% Rel
+    WebApp -->|Makes API requests to<br/>HTTPS/8080|APIGateway
+    AdminApp -->|Makes API requests to<br/>HTTPS/8080|APIGateway
+
+    %% Rel
+    APIGateway -->|Routes requests to|ProductAPI
+    APIGateway -->|Routes requests to|OrderAPI
+    APIGateway -->|Routes requests to|UserAPI
+    APIGateway -->|Routes requests to|PaymentAPI
+    APIGateway -->|Routes requests to|SearchAPI
+
+    %% Rel
+    ProductAPI -->|Reads from and writes to<br/>SQL|ProductDB
+    OrderAPI -->|Reads from and writes to<br/>SQL|OrderDB
+    UserAPI -->|Reads from and writes to<br/>SQL|UserDB
+    UserAPI -->|Reads from and writes to<br/>Redis protocol|SessionCache
+    SearchAPI -->|Reads from and writes to<br/>Elasticsearch API|SearchIndex
+
+    %% Rel
+    OrderAPI -->|Publishes events to<br/>AMQP|MessageQueue
+    PaymentAPI -->|Publishes events to|MessageQueue
+    MessageQueue -->|Delivers events to|BackgroundWorker
+
+    %% Rel
+    PaymentAPI -->|Processes payments using<br/>HTTPS|ExtPayment
+    BackgroundWorker -->|Sends e-mails using<br/>HTTPS|ExtEmail
+    BackgroundWorker -->|Checks stock levels using<br/>SOAP|ExtInventory
+
+    classDef added stroke:#57AB5A,stroke-width:2px
+
+    class SearchAPI,SearchIndex added

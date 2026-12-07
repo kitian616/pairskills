@@ -1,0 +1,37 @@
+@startuml
+' Same deployment after a traffic-growth and HA change
+skinparam node {
+    BackgroundColor<<added>> #57AB5A
+}
+skinparam database {
+    BackgroundColor<<added>> #57AB5A
+    BackgroundColor<<changed>> #DAAA3F
+}
+node Client
+
+node "Production Environment" {
+    node "Load Balancer\nNGINX" as LB
+    node "Application Tier" {
+        node "App Server 1\nNode.js" as App1
+        node "App Server 2\nNode.js" as App2
+        node "+ App Server 3\nNode.js" as App3 <<added>>
+    }
+    node "Data Tier" {
+        database "Database\nPostgreSQL" as DB
+        database "+ DB Replica" as Replica <<added>>
+        database "Δ Cache\nRedis · single → cluster" as Cache <<changed>>
+    }
+}
+
+Client --> LB
+LB --> App1
+LB --> App2
+LB --> App3
+App1 --> DB
+App1 --> Cache
+App2 --> DB
+App2 --> Cache
+App3 --> DB
+App3 --> Cache
+DB ..> Replica : replication
+@enduml

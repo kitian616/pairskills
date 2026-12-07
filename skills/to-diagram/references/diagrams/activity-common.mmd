@@ -1,0 +1,16 @@
+flowchart TD
+    Start([Start]) --> Input[Get User Input]
+    Input --> Valid{Input Valid?}
+    Valid -->|Yes|Process[Process Request]
+    Valid -->|No|Error[Show Error]
+    Process --> Save{Save Success?}
+    Save -->|Yes|Success[Show Success Message]
+    Save -->|No|Retry{Retry?}
+    Retry -->|Yes|Process
+    Retry -->|No|Fail[Show Failure]
+    Error --> End([End])
+    Success --> End
+    Fail --> End
+
+    %% Always use Yes/No, True/False, or Success/Failure
+    %% Be consistent throughout the diagram

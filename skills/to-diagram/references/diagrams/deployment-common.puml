@@ -1,0 +1,23 @@
+@startuml deployment_common
+node "Production Environment" {
+    node "Load Balancer\nNGINX" as LB
+    node "Application Tier" {
+        node "App Server 1\nNode.js" as App1
+        node "App Server 2\nNode.js" as App2
+    }
+    node "Data Tier" {
+        database "Database\nPostgreSQL" as DB
+        database "Cache\nRedis" as Cache
+    }
+}
+
+node Client
+
+Client --> LB
+LB --> App1
+LB --> App2
+App1 --> DB
+App1 --> Cache
+App2 --> DB
+App2 --> Cache
+@enduml

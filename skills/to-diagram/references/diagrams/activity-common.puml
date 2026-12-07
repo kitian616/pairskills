@@ -1,0 +1,22 @@
+@startuml
+start
+:Get User Input;
+if (Input Valid?) then (Yes)
+    :Process Request;
+    while (Save Success?) is (No)
+        if (Retry?) then (Yes)
+        else (No)
+            :Show Failure;
+            stop
+        endif
+        :Process Request;
+    endwhile (Yes)
+    :Show Success Message;
+else (No)
+    :Show Error;
+endif
+stop
+
+' Always use Yes/No, True/False, or Success/Failure
+' Be consistent throughout the diagram
+@enduml

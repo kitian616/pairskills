@@ -1,0 +1,19 @@
+sequenceDiagram
+    %% User-creation flow with an email-uniqueness cache added
+    participant Client
+    participant API
+    participant Cache as "+ Cache"
+    participant DB
+
+    Client->>+API: POST /users {email}
+
+    alt Email format valid
+        API->>Cache: "+ GET email:{email}"
+        Cache-->>API: "+ miss"
+        API->>+DB: INSERT user
+        DB-->>-API: Success
+        API->>Cache: "+ SET email:{email}"
+        API-->>-Client: 201 Created
+    else Email format invalid
+        API-->>Client: 400 Bad Request
+    end
