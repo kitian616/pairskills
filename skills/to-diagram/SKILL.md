@@ -18,38 +18,48 @@ description: Create diagrams (architecture, deployment, sequence, activity, C4) 
 | When you see | Category |
 |---|---|
 | anything marked new / existing / changed — any language, any notation | delta |
-| otherwise | common — no markers |
+| otherwise | common |
 
-## Map Code to Diagram Elements
+## Elements
 
-**Architecture**
-- Users & external systems → context nodes
-- Services, apps, databases, queues → container nodes
-- Modules/classes inside one service → component nodes
-- Import/dependency statements → edges
-- C4 macro names as `%%` comments above each node/edge run: `%% Person` / `%% Container` / `%% System_Ext` / `%% Component` / `%% Rel`; line 1 is `%% C4Context` / `%% C4Container` / `%% C4Component`; subgraphs get `%% System_Boundary` / `%% Container_Boundary` / `%% Boundary` above them (mermaid has no trailing comments — `%%` must be on its own line)
+One vocabulary, two notations — mermaid is the primary output, PlantUML mirrors it. Element sets are closed per type: an element not in this API does not belong on the diagram.
 
-**Deployment**
-- `application.yml`, `docker-compose.yml` → Services
-- Port configurations → Network connections
-- Environment variables → External dependencies
+`id` is the code identifier — the handle used on edges, in both notations. Optional slots are omitted; an omitted slot drops its `<br/>` line in mermaid (in PlantUML pass `""`).
 
-**Sequence**
-- Method owners (classes, modules) → Participants
-- Method calls → Messages
-- Return statements → Responses
+### C4
 
-**Activity**
-- Conditional statements (`if`, `switch`) → Decision nodes
-- Loops (`for`, `while`) → Loop nodes
-- Function calls → Activities
+| Element | Params | mermaid | PlantUML |
+|---|---|---|---|
+| Person | `id, name, description?` | `id([name<br/>description?])` — stadium | `Person(id, "name", "description?")` |
+| System | `id, name, description?` | `id[name]` | `System(id, "name", "description?")` |
+| System_Ext | `id, name, description?` | `id[name]` | `System_Ext(id, "name", "description?")` |
+| Container | `id, name, technology, description?` | `id[name<br/>technology<br/>description?]` | `Container(id, "name", "technology", "description?")` |
+| ContainerDb | `id, name, technology` | `id[(name<br/>technology)]` — cylinder | `ContainerDb(id, "name", "technology")` |
+| Component | `id, name, technology?, description?` | `id[name<br/>technology?<br/>description?]` | `Component(id, "name", "technology?", "description?")` |
+| Rel | `from, to, description, technology?` | `from -->\|description<br/>technology?\| to` | `Rel(from, to, "description", "technology?")` |
+| System_Boundary / Container_Boundary / Boundary | `id, name` | `subgraph "name"` | `Macro(id, "name") { ... }` |
 
-**Class**
-- DTO / request-response types → «dto» classes
-- Domain classes (models, dataclasses) → «entity» classes
-- CREATE TABLE / migrations / ORM models → «table» classes
-- DTO→entity conversion, entity→table persistence → «bind» / «persist» dependencies
+Levels: context — Person · System · System_Ext; container — Container, data stores as ContainerDb; component — Component, with the host container as context.
 
+In mermaid, line 1 declares the level (`%% C4Container`) and each element sits under its `%%` type header (`%% Person`, `%% Rel`; ContainerDb nodes tag as `%% Container`); `%%` takes its own line — mermaid has no trailing comments.
+
+### UML
+
+| Diagram | Element | Params | mermaid | PlantUML |
+|---|---|---|---|---|
+| deployment | node | `id, name, technology?` | `id[name<br/>technology?]`; group: `subgraph "name"` | `node "name\ntechnology?" as id`; group: `node "name" { ... }` |
+| deployment | database | `id, name, technology?` | `id[(name<br/>technology?)]` | `database "name\ntechnology?" as id` |
+| deployment | communication path | `from, to, mechanism?` | `from --> to`; with mechanism: `from -.mechanism.-> to` | `from --> to` |
+| sequence | participant | `id, display?, role?` | `participant id [as "display"]` | `[role ]participant id` — role ∈ `actor`, `database` |
+| sequence | Message | `from, to, label, sort` | `from->>to: label` — sort: sync `->>` / reply `-->>` / async `-)`; activation `+` after arrowhead, `-` on return | `from -> to : label` / reply `-->` / async `->>`; `++` / `--` after participant |
+| sequence | Combined Fragment | `kind, guard?` | `alt [guard] ... else ... end` — kind ∈ `alt`, `opt`, `loop` | identical |
+| activity | Action | `id, name` | `id[name]` | `:name;` |
+| activity | Decision | `id, question` | `id{question}` | `if (question) then (Yes) ... else ... endif` |
+| activity | Initial / Final | `id, label` | `id([label])` — stadium | `start` / `stop` |
+| activity | Control Flow | `from, to, guard?` | `from -->\|guard?\| to` | `then (guard)` / `else` |
+| class | class | `id, stereotype?, attributes` | in `classDiagram`: `class id { «stereotype»? attributes }` | `class id <<stereotype>>? { attributes }` + `hide circle` |
+| class | composition | `whole, part` | `Whole *-- Part` | `Whole *-- Part` |
+| class | dependency | `from, to, stereotype?` | `from ..> to : «stereotype»` | `from ..> to : <<stereotype>>` |
 
 ## Delta
 
